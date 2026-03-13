@@ -1,0 +1,220 @@
+baseURL = "https://tiggerlee.github.io/killthatman/"
+theme = "LoveIt"
+title = "杀死那个碳基人"
+defaultContentLanguage = "zh-cn"
+defaultContentLanguageInSubdir = true
+languageCode = "zh-CN"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+
+[pagination]
+  pagerSize = 10
+  path = "page"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[permalinks]
+  posts = "/posts/:slugorcontentbasename/"
+
+[params]
+  defaultTheme = "auto"
+  dateFormat = "2006-01-02"
+  title = "杀死那个碳基人"
+  description = "这就是我的生活。"
+  gitRepo = "https://github.com/tiggerlee/killthatman"
+
+  [params.author]
+    name = "碳基人"
+    email = "xiahulee@gmail.com"
+    link = "https://github.com/tiggerlee"
+
+  [params.header]
+    desktopMode = "fixed"
+    mobileMode = "auto"
+    [params.header.title]
+      name = "杀死那个碳基人"
+      typeit = false
+
+  [params.footer]
+    enable = true
+    hugo = true
+    copyright = true
+    author = false
+    since = 2026
+    license = "All Rights Reserved"
+
+  [params.section]
+    paginate = 20
+    dateFormat = "01-02"
+    rss = 10
+
+  [params.list]
+    paginate = 20
+    dateFormat = "01-02"
+    rss = 10
+
+  [params.app]
+    title = "杀死那个碳基人"
+    noFavicon = false
+    themeColor = "#ffffff"
+    iconColor = "#5bbad5"
+    tileColor = "#da532c"
+
+  [params.search]
+    enable = false
+
+  [params.page]
+    hiddenFromHomePage = false
+    hiddenFromSearch = false
+    lightgallery = false
+    ruby = true
+    fraction = true
+    fontawesome = true
+    linkToMarkdown = false
+    rssFullText = false
+
+    [params.page.toc]
+      enable = true
+      keepStatic = false
+      auto = true
+
+    [params.page.code]
+      copy = true
+      maxShownLines = 50
+
+    [params.page.code.render]
+      goat = true
+      mermaid = true
+
+    [params.page.math]
+      enable = true
+      copyTex = true
+      mhchem = true
+
+    [params.page.seo]
+      [params.page.seo.publisher]
+        name = "杀死那个碳基人"
+        logoUrl = "https://www.gravatar.com/avatar/6e93dac147174095b8ea7f855aca0fdd?s=240&d=mp"
+
+  [params.home]
+    rss = 10
+    [params.home.profile]
+      enable = true
+      gravatarEmail = "xiahulee@gmail.com"
+      avatarURL = ""
+      title = "杀死那个碳基人"
+      subtitle = "如此生活三十年，直到大厦崩塌。"
+      typeit = false
+      social = true
+      disclaimer = ""
+    [params.home.posts]
+      enable = true
+      paginate = 6
+
+  [params.social]
+    GitHub = "tiggerlee"
+    X = "iamtiggerlee"
+    Email = "xiahulee@gmail.com"
+
+[languages]
+  [languages.zh-cn]
+    languageCode = "zh-CN"
+    languageName = "中文"
+    contentDir = "content/zh-cn"
+    weight = 1
+    title = "杀死那个碳基人"
+    hasCJKLanguage = true
+
+    [languages.zh-cn.params]
+      description = "这就是我的生活。"
+
+      [languages.zh-cn.params.header]
+        [languages.zh-cn.params.header.title]
+          name = "杀死那个碳基人"
+
+      [languages.zh-cn.params.home]
+        [languages.zh-cn.params.home.profile]
+          title = "杀死那个碳基人"
+          subtitle = "如此生活三十年，直到大厦崩塌。"
+
+    [languages.zh-cn.menu]
+      [[languages.zh-cn.menu.main]]
+        weight = 1
+        identifier = "posts"
+        name = "文章"
+        pageRef = "/posts"
+      [[languages.zh-cn.menu.main]]
+        weight = 2
+        identifier = "tags"
+        name = "标签"
+        pageRef = "/tags"
+      [[languages.zh-cn.menu.main]]
+        weight = 3
+        identifier = "categories"
+        name = "分类"
+        pageRef = "/categories"
+
+  [languages.en]
+    languageCode = "en-US"
+    languageName = "English"
+    contentDir = "content/en"
+    weight = 2
+    title = "Kill That Carbon-Based Human"
+
+    [languages.en.params]
+      description = "This is my life."
+
+      [languages.en.params.header]
+        [languages.en.params.header.title]
+          name = "Kill That Carbon-Based Human"
+
+      [languages.en.params.home]
+        [languages.en.params.home.profile]
+          title = "Kill That Carbon-Based Human"
+          subtitle = "To live like this for thirty years, until the towers fall."
+
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        weight = 1
+        identifier = "posts"
+        name = "Posts"
+        pageRef = "/posts"
+      [[languages.en.menu.main]]
+        weight = 2
+        identifier = "tags"
+        name = "Tags"
+        pageRef = "/tags"
+      [[languages.en.menu.main]]
+        weight = 3
+        identifier = "categories"
+        name = "Categories"
+        pageRef = "/categories"
+
+[markup]
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = false
+    lineNos = false
+    lineNumbersInTable = true
+    noClasses = true
+
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+
+    [markup.goldmark.renderer]
+      unsafe = true
+
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 6

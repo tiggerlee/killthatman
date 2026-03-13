@@ -1,0 +1,10 @@
+.hugo_build.lock
+public/
+resources/
+themes/LoveIt/.hugo_build.lock
+themes/LoveIt/resources/
+*.Zone.Identifier
+.DS_Store
+Thumbs.db
+output/
+tmp/

@@ -1,0 +1,160 @@
+:root {
+  --bg: #f5f1e8;
+  --panel: rgba(255, 252, 246, 0.88);
+  --line: rgba(62, 45, 28, 0.16);
+  --text: #24190f;
+  --muted: #6c5949;
+  --accent: #9f2f19;
+  --accent-2: #d8a14a;
+  --shadow: 0 20px 60px rgba(90, 52, 22, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Georgia", serif;
+  background:
+    radial-gradient(circle at top left, rgba(216, 161, 74, 0.3), transparent 28%),
+    linear-gradient(180deg, #f7f1e6 0%, #efe5d4 100%);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(960px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.site-header,
+.site-footer,
+.card,
+.article,
+.hero,
+.section-heading {
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.site-header {
+  margin-bottom: 1.5rem;
+}
+
+.site-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-tagline,
+.meta,
+.eyebrow {
+  color: var(--muted);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a,
+.read-more,
+.translations a {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.hero,
+.section-heading,
+.article {
+  padding: 2rem;
+}
+
+.hero h1,
+.section-heading h1,
+.article-header h1 {
+  margin: 0.2rem 0 0.8rem;
+  line-height: 1.15;
+}
+
+.intro {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.post-list {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.5rem;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.article-header {
+  margin-bottom: 1.5rem;
+}
+
+.translations {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.prose {
+  line-height: 1.8;
+}
+
+.prose img {
+  max-width: 100%;
+  border-radius: 18px;
+}
+
+.site-footer {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 720px) {
+  .site-header,
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero,
+  .section-heading,
+  .article,
+  .card {
+    padding: 1.25rem;
+  }
+}
