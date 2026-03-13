@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat >&2 <<'EOF'
+Usage:
+  scripts/new-post <slug> [options]
+
+Options:
+  --tags "tag1,tag2"
+  --categories "cat1,cat2"
+  --zh-tags "tag1,tag2"
+  --en-tags "tag1,tag2"
+  --zh-categories "cat1,cat2"
+  --en-categories "cat1,cat2"
+EOF
+  exit 1
+}
+
+if [[ $# -lt 1 ]]; then
+  usage
+fi
+
+slug="$1"
+shift
+
+shared_tags=""
+shared_categories=""
+zh_tags=""
+en_tags=""
+zh_categories=""
+en_categories=""
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --tags)
+      shared_tags="${2:-}"
+      shift 2
+      ;;
+    --categories)
+      shared_categories="${2:-}"
+      shift 2
+      ;;
+    --zh-tags)
+      zh_tags="${2:-}"
+      shift 2
+      ;;
+    --en-tags)
+      en_tags="${2:-}"
+      shift 2
+      ;;
+    --zh-categories)
+      zh_categories="${2:-}"
+      shift 2
+      ;;
+    --en-categories)
+      en_categories="${2:-}"
+      shift 2
+      ;;
+    *)
+      usage
+      ;;
+  esac
+done
+
+if [[ ! "$slug" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+  echo "Slug must contain only lowercase letters, numbers, and hyphens." >&2
+  exit 1
+fi
+
+zh_path="content/zh-cn/posts/${slug}.md"
+en_path="content/en/posts/${slug}.md"
+image_dir="static/images/posts/${slug}"
+featured_image="/killthatman/images/posts/${slug}/cover.png"
+timestamp="$(date -Iseconds)"
+default_title="$(tr '-' ' ' <<<"$slug" | awk '{for(i=1;i<=NF;i++){$i=toupper(substr($i,1,1)) substr($i,2)}}1')"
+
+if [[ -e "$zh_path" || -e "$en_path" || -d "$image_dir" ]]; then
+  echo "Post or image directory already exists for slug: ${slug}" >&2
+  exit 1
+fi
+
+to_toml_array() {
+  local input="$1"
+  local -a parts trimmed_parts
+  local item out=""
+
+  [[ -z "$input" ]] && return 0
+
+  IFS=',' read -r -a parts <<<"$input"
+  for item in "${parts[@]}"; do
+    item="${item#"${item%%[![:space:]]*}"}"
+    item="${item%"${item##*[![:space:]]}"}"
+    [[ -z "$item" ]] && continue
+    trimmed_parts+=("$item")
+  done
+
+  for item in "${trimmed_parts[@]}"; do
+    if [[ -n "$out" ]]; then
+      out+=", "
+    fi
+    out+="\"${item}\""
+  done
+
+  [[ -n "$out" ]] && printf '[%s]' "$out"
+}
+
+merge_csv() {
+  local first="$1"
+  local second="$2"
+  if [[ -n "$first" && -n "$second" ]]; then
+    printf '%s,%s' "$first" "$second"
+  elif [[ -n "$first" ]]; then
+    printf '%s' "$first"
+  else
+    printf '%s' "$second"
+  fi
+}
+
+zh_all_tags="$(merge_csv "$shared_tags" "$zh_tags")"
+en_all_tags="$(merge_csv "$shared_tags" "$en_tags")"
+zh_all_categories="$(merge_csv "$shared_categories" "$zh_categories")"
+en_all_categories="$(merge_csv "$shared_categories" "$en_categories")"
+
+mkdir -p "$(dirname "$zh_path")" "$(dirname "$en_path")" "$image_dir"
+
+cat >"$zh_path" <<EOF
++++
+title = "${default_title}"
+date = ${timestamp}
+draft = true
+translationKey = "${slug}"
+featuredImage = "${featured_image}"
+EOF
+
+if [[ -n "$zh_all_categories" ]]; then
+  printf 'categories = %s\n' "$(to_toml_array "$zh_all_categories")" >>"$zh_path"
+fi
+
+if [[ -n "$zh_all_tags" ]]; then
+  printf 'tags = %s\n' "$(to_toml_array "$zh_all_tags")" >>"$zh_path"
+fi
+
+cat >>"$zh_path" <<EOF
++++
+
+EOF
+
+cat >"$en_path" <<EOF
++++
+title = "${default_title}"
+date = ${timestamp}
+draft = true
+translationKey = "${slug}"
+featuredImage = "${featured_image}"
+EOF
+
+if [[ -n "$en_all_categories" ]]; then
+  printf 'categories = %s\n' "$(to_toml_array "$en_all_categories")" >>"$en_path"
+fi
+
+if [[ -n "$en_all_tags" ]]; then
+  printf 'tags = %s\n' "$(to_toml_array "$en_all_tags")" >>"$en_path"
+fi
+
+cat >>"$en_path" <<EOF
++++
+
+EOF
+
+touch "${image_dir}/.gitkeep"
+
+cat <<EOF
+Created:
+  ${zh_path}
+  ${en_path}
+  ${image_dir}/
+
+Next:
+  1. Edit both files and update titles/descriptions.
+  2. Put the cover image at ${image_dir}/cover.png
+  3. Set draft = false when ready to publish.
+EOF

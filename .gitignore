@@ -4,6 +4,7 @@ resources/
 themes/LoveIt/.hugo_build.lock
 themes/LoveIt/resources/
 *.Zone.Identifier
+*:*Zone.Identifier
 .DS_Store
 Thumbs.db
 output/

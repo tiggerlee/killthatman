@@ -56,6 +56,49 @@ hugo new content zh-cn/posts/my-first-post.md
 hugo new content en/posts/my-first-post.md
 ```
 
+如果你想一次性创建中英文文章和图片目录，直接使用仓库脚本：
+
+```bash
+scripts/new-post my-first-post
+```
+
+这个脚本会自动：
+
+- 创建 `content/zh-cn/posts/my-first-post.md`
+- 创建 `content/en/posts/my-first-post.md`
+- 为两篇文章写入相同的 `translationKey`
+- 写入 `featuredImage`
+- 创建 `static/images/posts/my-first-post/`
+
+还支持创建时顺手写入分类和标签：
+
+```bash
+bash scripts/new-post my-first-post \
+  --tags "hugo,blog" \
+  --categories "notes"
+```
+
+如果中英文需要不同的分类或标签，可以分别指定：
+
+```bash
+bash scripts/new-post my-first-post \
+  --tags "hugo,blog" \
+  --zh-tags "中文" \
+  --en-tags "english" \
+  --categories "notes" \
+  --zh-categories "写作" \
+  --en-categories "writing"
+```
+
+可用参数：
+
+- `--tags`：中英文共用标签
+- `--categories`：中英文共用分类
+- `--zh-tags`：只写入中文文章标签
+- `--en-tags`：只写入英文文章标签
+- `--zh-categories`：只写入中文文章分类
+- `--en-categories`：只写入英文文章分类
+
 生成后的文章默认模板在 `archetypes/default.md`，会包含这些字段：
 
 ```toml
