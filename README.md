@@ -378,4 +378,5 @@ https://tiggerlee.github.io/killthatman/
 
 - 主题 `themes/LoveIt` 是 Git 子模块，推送代码时要把 `.gitmodules` 和子模块引用一起提交
 - `public/` 和 `resources/` 属于构建产物，已经加入 `.gitignore`
-- 如果以后仓库默认分支不是 `main`，要同步修改工作流里的分支名
+- 当前工作流监听 `master` 和 `main`
+- 如果以后仓库默认分支改成别的名字，要同步修改工作流里的分支名
